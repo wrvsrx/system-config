@@ -90,15 +90,16 @@ let
     skillsPreserved =
       builtins.all
         (
-          agent:
+          agentHome:
           builtins.pathExists (
-            homes.rust.home.file.".${agent}/skills/rust-worktree-sccache".source + "/SKILL.md"
+            homes.rust.home.file."${agentHome}/skills/rust-worktree-sccache".source + "/SKILL.md"
           )
         )
         [
-          "codex"
-          "claude"
-          "dsh"
+          ".codex"
+          ".claude"
+          ".dsh"
+          ".gemini/config"
         ];
     noLegacyOptions = builtins.all (home: !(home ? my_config)) (builtins.attrValues homes);
     languagesDoNotEnableEditor =
@@ -124,10 +125,11 @@ let
     languageFilesUseTargetHome =
       homes.languages.home.sessionVariables.PYTHONSTARTUP == "/home/test/custom-cache/python/pythonrc"
       && homes.languages.xdg.configFile ? "cabal/config"
-      && builtins.all (agent: homes.languages.home.file ? ".${agent}/skills/plumb-markup") [
-        "codex"
-        "claude"
-        "dsh"
+      && builtins.all (agentHome: homes.languages.home.file ? "${agentHome}/skills/plumb-markup") [
+        ".codex"
+        ".claude"
+        ".dsh"
+        ".gemini/config"
       ];
     generatedNixosModuleWorks =
       (lib.evalModules {

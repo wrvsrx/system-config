@@ -57,14 +57,14 @@ The imported file can set `features.rust.enable = lib.mkDefault true`. Reuse pro
 
 - `features.neovim.enable`: personal editor configuration, plugins, keybindings, and Lua assets.
 - `features.neovim.lspConfig`: mergeable Lua text executed inside the nvim-lspconfig plugin configuration after common LSP setup. Contributions use standard `mkBefore`/`mkAfter` ordering within this option.
-- `features.rust.enable`: Cargo, rustc, rust-analyzer, sccache, cache environment variables, and the rust-worktree-sccache skill for Codex, Claude, and dsh.
+- `features.rust.enable`: Cargo, rustc, rust-analyzer, sccache, cache environment variables, and the rust-worktree-sccache skill for Codex, Claude, dsh, and Antigravity.
 - `features.cpp.enable`: LLVM 18 clang and clang-tools, gdb, clangd, and Meson formatting through efm.
 - `features.haskell.enable`: GHC with common libraries, haskell-language-server using fourmolu, and an XDG-relocated cabal config.
 - `features.json.enable`: vscode-json-languageserver.
 - `features.latex.enable`: texlab.
 - `features.lua.enable`: lua-language-server.
 - `features.nix.enable`: nil with nixfmt formatting.
-- `features.plumb.enable`: the plumb CLI, the plumb-markup skill for Codex, Claude, and dsh, and plumb.nvim with Snacks pickers when Neovim is selected.
+- `features.plumb.enable`: the plumb CLI, the plumb-markup skill for Codex, Claude, dsh, and Antigravity, and plumb.nvim with Snacks pickers when Neovim is selected.
 - `features.python.enable`: Python with common libraries, basedpyright, ruff (formatting only), and an XDG-relocated history startup file.
 
 Each language feature contributes its LSP setup to the profile's Neovim extension; Rust, for example, contributes `vim.lsp.enable('rust_analyzer')`. Neovim consumes these only when enabled in that profile. A language alone does not enable the editor; Neovim alone does not install any language. Plumb also adds plumb.nvim to the editor's plugins only when Neovim is selected in the same profile. No feature reads `osConfig` or mirrors NixOS feature options into HM.

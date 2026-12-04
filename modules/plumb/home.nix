@@ -8,14 +8,15 @@
   # triggers IFD when the skill comes from a package built by the consumer.
   home.file = builtins.listToAttrs (
     map
-      (agent: {
-        name = ".${agent}/skills/plumb-markup";
+      (agentHome: {
+        name = "${agentHome}/skills/plumb-markup";
         value.source = "${pkgs.plumb}/share/plumb/skills/plumb-markup";
       })
       [
-        "codex"
-        "claude"
-        "dsh"
+        ".codex"
+        ".claude"
+        ".dsh"
+        ".gemini/config"
       ]
   );
 

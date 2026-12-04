@@ -21,14 +21,15 @@
 
   home.file = builtins.listToAttrs (
     map
-      (agent: {
-        name = ".${agent}/skills/rust-worktree-sccache";
+      (agentHome: {
+        name = "${agentHome}/skills/rust-worktree-sccache";
         value.source = ./skills/rust-worktree-sccache;
       })
       [
-        "codex"
-        "claude"
-        "dsh"
+        ".codex"
+        ".claude"
+        ".dsh"
+        ".gemini/config"
       ]
   );
 
