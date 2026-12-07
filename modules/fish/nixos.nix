@@ -1,0 +1,4 @@
+{ ... }:
+{
+  environment.pathsToLink = [ "/share/fish" ];
+}

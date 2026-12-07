@@ -55,17 +55,45 @@ The imported file can set `features.rust.enable = lib.mkDefault true`. Reuse pro
 
 ## Features and their integration
 
+### Theme
+- `features.theme.enable`: Catppuccin Mocha base16 theme via Stylix (`autoEnable = false`, dark polarity). Automatically themes enabled CLI tools (`bat`, `fish`, `fzf`, `helix`, `yazi`) without pulling desktop packages, icons, or fonts — suitable for headless servers and SSH environments.
+- `features.theme.desktop.enable`: extends `features.theme` with desktop fonts (Noto CJK, Cascadia Code, Noto Emoji), Breeze icons/cursor, and GUI targets (`gtk`, `qt`, `gnome`, `kde`, `kitty`, `waybar`, `fcitx5`).
+- The flake also exports `theme = { base16Scheme, paletteLicense, base16 }` so downstream consumers (such as Windows Terminal DSC) can share the same base16 palette.
+
+### Editors, Shell, and CLI Tools
 - `features.neovim.enable`: personal editor configuration, plugins, keybindings, and Lua assets.
 - `features.neovim.lspConfig`: mergeable Lua text executed inside the nvim-lspconfig plugin configuration after common LSP setup. Contributions use standard `mkBefore`/`mkAfter` ordering within this option.
+- `features.helix.enable`: Helix editor configuration (defaults to `onedark`, switches to Stylix base16 when `features.theme.enable` is set).
+- `features.zellij.enable`: Zellij terminal multiplexer with dynamic terminal theme and custom keybindings.
+- `features.fish.enable`: Fish shell with vi keybindings, bundled Tide prompt, fzf, zoxide, bash-to-fish handoff, and NixOS `/share/fish` linking.
+- `features.cli-utils.enable`: common CLI utilities (`bat`, `yazi`, `ripgrep`, `fd`, `jq`, `sops`, `tokei`, `osc`, `ffmpeg`, `imagemagick`, `rsync`, etc.) and shell aliases.
+- `features.direnv.enable`: `direnv` and `nix-direnv`.
+- `features.xdg.enable`: XDG user directories (`features.xdg.extraUserDirs`) and cache/history path relocation.
+- `features.antigravity.enable`: Antigravity CLI (`agy`) and optional `remoteControl.enable` systemd user daemon.
+- `features.lark-cli.enable`: `lark-cli` and its matching `lark-doc` agent skill for Codex, Claude, dsh, and Antigravity.
+- `features.opencode.enable`: OpenCode CLI.
+
+### Languages and Toolchains
 - `features.rust.enable`: Cargo, rustc, rust-analyzer, sccache, cache environment variables, and the rust-worktree-sccache skill for Codex, Claude, dsh, and Antigravity.
 - `features.cpp.enable`: LLVM 18 clang and clang-tools, gdb, clangd, and Meson formatting through efm.
 - `features.haskell.enable`: GHC with common libraries, haskell-language-server using fourmolu, and an XDG-relocated cabal config.
 - `features.json.enable`: vscode-json-languageserver.
 - `features.latex.enable`: texlab.
+- `features.lean.enable`: Lean 4 toolchain.
 - `features.lua.enable`: lua-language-server.
 - `features.nix.enable`: nil with nixfmt formatting.
 - `features.plumb.enable`: the plumb CLI, the plumb-markup skill for Codex, Claude, dsh, and Antigravity, and plumb.nvim with Snacks pickers when Neovim is selected.
 - `features.python.enable`: Python with common libraries, basedpyright, ruff (formatting only), and an XDG-relocated history startup file.
+- `features.usd.enable`: OpenUSD tools.
+- `features.blender.enable`: Blender (selects `pkgsCuda.blender` when `features.nvidia.enable` is false).
+
+### NixOS / System Features
+- `features.fonts.enable`: Noto CJK, Noto Emoji, Cascadia Code, Nerd Fonts symbols, and fontconfig defaults.
+- `features.nvidia.enable`: NVIDIA production driver, modesetting, power management, and `nix-required-mounts` CUDA preset (`features.nvidia.open`).
+- `features.pcsc.enable`: `pcscd` with polkit rules and GnuPG `disable-ccid`.
+- `features.proxy.enable` / `features.proxychains.enable`: local HTTP/HTTPS proxy settings (`host`, `port`) for NixOS and Home Manager.
+- `features.steam.enable`: Steam with niri `-system-composer` compatibility.
+- `features.systemd-boot.enable`: `systemd-boot` EFI boot loader.
 
 Each language feature contributes its LSP setup to the profile's Neovim extension; Rust, for example, contributes `vim.lsp.enable('rust_analyzer')`. Neovim consumes these only when enabled in that profile. A language alone does not enable the editor; Neovim alone does not install any language. Plumb also adds plumb.nvim to the editor's plugins only when Neovim is selected in the same profile. No feature reads `osConfig` or mirrors NixOS feature options into HM.
 
@@ -98,6 +126,7 @@ nix eval --impure --json --expr '
     lib = f.inputs.nixpkgs.lib;
     pkgs = f.legacyPackages.x86_64-linux;
     home-manager = f.inputs.home-manager;
+    flakeModule = f.flakeModules.default;
   }'
 ```
 
