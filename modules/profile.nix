@@ -23,7 +23,6 @@
     ./neovim/default.nix
     ./nix/default.nix
     ./nvidia/default.nix
-    ./opencode/default.nix
     ./pcsc/default.nix
     ./plumb/default.nix
     ./proxy/default.nix

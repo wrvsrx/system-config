@@ -71,7 +71,6 @@ The imported file can set `features.rust.enable = lib.mkDefault true`. Reuse pro
 - `features.xdg.enable`: XDG user directories (`features.xdg.extraUserDirs`) and cache/history path relocation.
 - `features.antigravity.enable`: Antigravity CLI (`agy`) and optional `remoteControl.enable` systemd user daemon.
 - `features.lark-cli.enable`: `lark-cli` and its matching `lark-doc` agent skill for Codex, Claude, dsh, and Antigravity.
-- `features.opencode.enable`: OpenCode CLI.
 
 ### Languages and Toolchains
 - `features.rust.enable`: Cargo, rustc, rust-analyzer, sccache, cache environment variables, and the rust-worktree-sccache skill for Codex, Claude, dsh, and Antigravity.

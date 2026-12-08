@@ -55,7 +55,6 @@ let
               fish.enable = true;
               helix.enable = true;
               lark-cli.enable = true;
-              opencode.enable = true;
               pcsc.enable = true;
               proxy.enable = true;
               theme.enable = true;
