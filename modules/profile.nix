@@ -6,6 +6,7 @@
 {
   _class = "system-config-profile";
   imports = [
+    ./agent-rules/default.nix
     ./antigravity/default.nix
     ./blender/default.nix
     ./cli-utils/default.nix

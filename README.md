@@ -69,6 +69,7 @@ The imported file can set `features.rust.enable = lib.mkDefault true`. Reuse pro
 - `features.cli-utils.enable`: common CLI utilities (`bat`, `yazi`, `ripgrep`, `fd`, `jq`, `sops`, `tokei`, `osc`, `ffmpeg`, `imagemagick`, `rsync`, etc.) and shell aliases.
 - `features.direnv.enable`: `direnv` and `nix-direnv`.
 - `features.xdg.enable`: XDG user directories (`features.xdg.extraUserDirs`) and cache/history path relocation.
+- `features.agent-rules.enable`: shared global agent rules (`AGENTS.md` / `CLAUDE.md`) for Codex, Claude, dsh, and Antigravity. Includes Git worktree workflow rules and `.worktrees/` global Git ignore by default (`features.agent-rules.gitWorktrees.enable`), and accepts mergeable `features.agent-rules.extraRules` Markdown sections.
 - `features.antigravity.enable`: Antigravity CLI (`agy`) and optional `remoteControl.enable` systemd user daemon.
 - `features.lark-cli.enable`: `lark-cli` and its matching `lark-doc` agent skill for Codex, Claude, dsh, and Antigravity.
 

@@ -48,7 +48,19 @@ let
               features.rust.enable = false;
             };
             helixUnthemed.features.helix.enable = true;
+            agentRulesNoWorktrees.features.agent-rules = {
+              enable = true;
+              gitWorktrees.enable = false;
+            };
             cliThemed.features = {
+              agent-rules = {
+                enable = true;
+                extraRules = ''
+                  ## Custom Section
+
+                  - Example rule.
+                '';
+              };
               antigravity.enable = true;
               cli-utils.enable = true;
               direnv.enable = true;
@@ -114,6 +126,12 @@ let
     ".claude"
     ".dsh"
     ".gemini/config"
+  ];
+  ruleTargets = [
+    ".codex/AGENTS.md"
+    ".claude/CLAUDE.md"
+    ".dsh/AGENTS.md"
+    ".gemini/config/AGENTS.md"
   ];
   tests = {
     emptyInstallsNeither = !homes.empty.programs.neovim.enable && !containsRust homes.empty;
@@ -213,6 +231,27 @@ let
       && builtins.elem pkgs.antigravity-cli h.home.packages
       && builtins.elem pkgs.openusd h.home.packages
       && builtins.all (agentHome: h.home.file ? "${agentHome}/skills/lark-doc") agentHomes;
+    agentRulesWriteSharedFilesAndExtra =
+      let
+        h = homes.cliThemed;
+        noWt = homes.agentRulesNoWorktrees;
+      in
+      builtins.all (
+        target:
+        h.home.file ? ${target}
+        && lib.hasInfix "# Global Agent Rules" h.home.file.${target}.text
+        && lib.hasInfix "## Git Worktrees" h.home.file.${target}.text
+        && lib.hasInfix "## Custom Section" h.home.file.${target}.text
+      ) ruleTargets
+      && builtins.elem ".worktrees/" h.programs.git.ignores
+      && builtins.all (
+        target:
+        noWt.home.file ? ${target}
+        && lib.hasInfix "# Global Agent Rules" noWt.home.file.${target}.text
+        && !lib.hasInfix "## Git Worktrees" noWt.home.file.${target}.text
+      ) ruleTargets
+      && !builtins.elem ".worktrees/" noWt.programs.git.ignores
+      && builtins.all (target: !(homes.empty.home.file ? ${target})) ruleTargets;
     generatedNixosModuleWorks =
       (lib.evalModules {
         modules = [ profiles.development.outputs.nixos ];
