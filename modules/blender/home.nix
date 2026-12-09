@@ -2,6 +2,6 @@
 { pkgs, ... }:
 {
   home.packages = [
-    (if nvidiaEnable then pkgs.blender else pkgs.pkgsCuda.blender)
+    (if nvidiaEnable then pkgs.pkgsCuda.blender else pkgs.blender)
   ];
 }

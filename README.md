@@ -85,7 +85,7 @@ The imported file can set `features.rust.enable = lib.mkDefault true`. Reuse pro
 - `features.plumb.enable`: the plumb CLI, the plumb-markup skill for Codex, Claude, dsh, and Antigravity, and plumb.nvim with Snacks pickers when Neovim is selected.
 - `features.python.enable`: Python with common libraries, basedpyright, ruff (formatting only), and an XDG-relocated history startup file.
 - `features.usd.enable`: OpenUSD tools.
-- `features.blender.enable`: Blender (selects `pkgsCuda.blender` when `features.nvidia.enable` is false).
+- `features.blender.enable`: Blender (selects `pkgsCuda.blender` when `features.nvidia.enable` is true).
 
 ### NixOS / System Features
 - `features.fonts.enable`: Noto CJK, Noto Emoji, Cascadia Code, Nerd Fonts symbols, and fontconfig defaults.

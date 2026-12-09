@@ -80,6 +80,7 @@ let
               enable = true;
               desktop.enable = true;
             };
+            blenderNoNvidia.features.blender.enable = true;
             nixosAll.features = {
               blender.enable = true;
               fish.enable = true;
@@ -256,6 +257,11 @@ let
       (lib.evalModules {
         modules = [ profiles.development.outputs.nixos ];
       }).config == { };
+    blenderFollowsNvidia =
+      builtins.elem pkgs.pkgsCuda.blender homes.nixosAll.home.packages
+      && !builtins.elem pkgs.blender homes.nixosAll.home.packages
+      && builtins.elem pkgs.blender homes.blenderNoNvidia.home.packages
+      && !builtins.elem pkgs.pkgsCuda.blender homes.blenderNoNvidia.home.packages;
     nixosFeaturesEvaluate =
       let
         sys =
