@@ -52,6 +52,12 @@ let
               enable = true;
               gitWorktrees.enable = false;
             };
+            htmlPreviewService.features.html-preview = {
+              enable = true;
+              port = 19423;
+              idleTimeout = 1800;
+              service.enable = true;
+            };
             cliThemed.features = {
               agent-rules = {
                 enable = true;
@@ -66,6 +72,7 @@ let
               direnv.enable = true;
               fish.enable = true;
               helix.enable = true;
+              html-preview.enable = true;
               lark-cli.enable = true;
               pcsc.enable = true;
               proxy.enable = true;
@@ -232,6 +239,27 @@ let
       && builtins.elem pkgs.antigravity-cli h.home.packages
       && builtins.elem pkgs.openusd h.home.packages
       && builtins.all (agentHome: h.home.file ? "${agentHome}/skills/lark-doc") agentHomes;
+    htmlPreviewWiresCliSkillAndService =
+      let
+        h = homes.cliThemed;
+        svc = homes.htmlPreviewService;
+        hasCli = home: builtins.any (p: (p.name or "") == "html-live-preview") home.home.packages;
+      in
+      hasCli h
+      && !hasCli homes.empty
+      && builtins.all (
+        agentHome:
+        builtins.pathExists (h.home.file."${agentHome}/skills/html-live-preview".source + "/SKILL.md")
+      ) agentHomes
+      && builtins.all (
+        agentHome: !(homes.empty.home.file ? "${agentHome}/skills/html-live-preview")
+      ) agentHomes
+      && !(h.systemd.user.services ? html-live-preview)
+      && hasCli svc
+      && svc.systemd.user.services ? html-live-preview
+      && builtins.any (lib.hasInfix "--port 19423 --idle-timeout 0") (
+        lib.toList svc.systemd.user.services.html-live-preview.Service.ExecStart
+      );
     agentRulesWriteSharedFilesAndExtra =
       let
         h = homes.cliThemed;

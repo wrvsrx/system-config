@@ -16,6 +16,7 @@
     ./fonts/default.nix
     ./haskell/default.nix
     ./helix/default.nix
+    ./html-preview/default.nix
     ./json/default.nix
     ./lark-cli/default.nix
     ./latex/default.nix
