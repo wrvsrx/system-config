@@ -133,6 +133,6 @@ nix eval --impure --json --expr '
 
 ## Integration with sync
 
-`sync` imports `github:wrvsrx/system-config`, selects `development` for its four daily configurations and an empty `minimal` profile for the server and ISOs. Publish changes here first, then run `nix flake update system-config` in `sync`.
+`sync` imports `github:wrvsrx/system-config` and follows `system-config`'s shared base inputs (`nur-wrvsrx`, `nixpkgs`, `flake-parts`, `home-manager`), making `system-config/flake.lock` the single source of truth for shared base inputs across `sync` and standalone consumers (such as devboxes). `sync` selects `development` for its four daily configurations and an empty `minimal` profile for the server and ISOs. Publish changes here first, then run `nix flake update system-config` in `sync`.
 
 For local development, temporarily override the input with `path:/home/wrvsrx/Documents/system-config`. Restore the GitHub reference and update that input after publishing.
