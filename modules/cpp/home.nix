@@ -2,7 +2,7 @@
 {
   home.packages =
     let
-      llvmPackages = pkgs.llvmPackages_18;
+      llvmPackages = pkgs.llvmPackages;
     in
     [
       llvmPackages.clang

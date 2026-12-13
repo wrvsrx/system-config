@@ -76,7 +76,7 @@ The imported file can set `features.rust.enable = lib.mkDefault true`. Reuse pro
 
 ### Languages and Toolchains
 - `features.rust.enable`: Cargo, rustc, rust-analyzer, sccache, cache environment variables, and the rust-worktree-sccache skill for Codex, Claude, dsh, and Antigravity.
-- `features.cpp.enable`: LLVM 18 clang and clang-tools, gdb, clangd, and Meson formatting through efm.
+- `features.cpp.enable`: LLVM clang and clang-tools, gdb, clangd, and Meson formatting through efm.
 - `features.haskell.enable`: GHC with common libraries, haskell-language-server using fourmolu, and an XDG-relocated cabal config.
 - `features.json.enable`: vscode-json-languageserver.
 - `features.latex.enable`: texlab.
