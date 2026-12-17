@@ -5,8 +5,26 @@
   pkgs,
   ...
 }:
+let
+  antigravityCli =
+    if remoteControlEnable then
+      pkgs.symlinkJoin {
+        name = "antigravity-cli-file-token-${pkgs.antigravity-cli.version or "wrapped"}";
+        paths = [ pkgs.antigravity-cli ];
+        nativeBuildInputs = [ pkgs.makeWrapper ];
+        postBuild = ''
+          wrapProgram $out/bin/agy \
+            --set-default AGY_CLI_FORCE_FILE_TOKEN_STORAGE 1
+        '';
+        meta = pkgs.antigravity-cli.meta // {
+          mainProgram = "agy";
+        };
+      }
+    else
+      pkgs.antigravity-cli;
+in
 {
-  home.packages = [ pkgs.antigravity-cli ];
+  home.packages = [ antigravityCli ];
 
   systemd.user.services.antigravity-cli-daemon = lib.mkIf remoteControlEnable {
     Unit = {
@@ -15,7 +33,7 @@
     };
     Service = {
       Type = "simple";
-      ExecStart = "${lib.getExe pkgs.antigravity-cli} remote-control serve";
+      ExecStart = "${lib.getExe antigravityCli} remote-control serve";
       WorkingDirectory = config.home.homeDirectory;
       Restart = "on-failure";
       RestartSec = "10s";
