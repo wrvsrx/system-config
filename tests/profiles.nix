@@ -264,20 +264,15 @@ let
       && builtins.any (lib.hasInfix "--port 19423 --idle-timeout 0") (
         lib.toList svc.systemd.user.services.html-live-preview.Service.ExecStart
       );
-    antigravityRemoteControlWrapsCliForFileTokens =
+    antigravityRemoteControlWiresDaemon =
       let
         h = homes.cliThemed;
         rc = homes.antigravityRemoteControl;
-        wrapped = lib.findFirst (
-          p: lib.hasPrefix "antigravity-cli-file-token-" (p.name or "")
-        ) null rc.home.packages;
       in
       !(h.systemd.user.services ? antigravity-cli-daemon)
       && rc.systemd.user.services ? antigravity-cli-daemon
-      && wrapped != null
-      && !builtins.elem pkgs.antigravity-cli rc.home.packages
-      && lib.hasInfix "AGY_CLI_FORCE_FILE_TOKEN_STORAGE" (wrapped.buildCommand or "")
-      && builtins.elem "${lib.getExe wrapped} remote-control serve" (
+      && builtins.elem pkgs.antigravity-cli rc.home.packages
+      && builtins.elem "${lib.getExe pkgs.antigravity-cli} remote-control serve" (
         lib.toList rc.systemd.user.services.antigravity-cli-daemon.Service.ExecStart
       );
     agentRulesWriteSharedFilesAndExtra =
