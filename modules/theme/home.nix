@@ -5,12 +5,7 @@
   desktopEnable,
   cliTargets,
 }:
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ lib, pkgs, ... }:
 {
   imports = [ stylixHomeModule ];
 
@@ -18,11 +13,6 @@
     {
       enable = true;
       autoEnable = false;
-      # Temporary workaround while upstream Stylix still targets 26.11
-      # (see https://github.com/nix-community/stylix/pull/2570).
-      enableReleaseChecks = lib.mkIf (
-        config.stylix.release == "26.11" && config.home.version.release == "27.05"
-      ) false;
       inherit base16Scheme polarity;
 
       targets = {
@@ -86,13 +76,6 @@
         fcitx5.enable = lib.mkDefault true;
       };
     })
-  ];
-
-  assertions = [
-    {
-      assertion = config.stylix.release == "26.11";
-      message = "Stylix release is now ${config.stylix.release}; remove the temporary stylix.enableReleaseChecks workaround.";
-    }
   ];
 
   # TODO: check if there is a better way to fix warning
