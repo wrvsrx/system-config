@@ -248,11 +248,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1798399158,
-        "narHash": "sha256-sczlNsVgk9Jzslc1/srelAPcHWnOe2as+YpozQ2IM4Y=",
+        "lastModified": 1798442126,
+        "narHash": "sha256-P87dZJ6Wea1+NPi499W9h2D1guprJhFhGnlPqwsJDOY=",
         "owner": "wrvsrx",
         "repo": "nur-packages",
-        "rev": "9e7ad20a78f5df3e36136379f5f670b795246115",
+        "rev": "c0cf72d315ff3a21aca061750b859a5a918837ed",
         "type": "github"
       },
       "original": {
