@@ -66,6 +66,7 @@ The imported file can set `features.rust.enable = lib.mkDefault true`. Reuse pro
 - `features.helix.enable`: Helix editor configuration (defaults to `onedark`, switches to Stylix base16 when `features.theme.enable` is set).
 - `features.zellij.enable`: Zellij terminal multiplexer with dynamic terminal theme and custom keybindings.
 - `features.fish.enable`: Fish shell with vi keybindings, bundled Tide prompt, fzf, zoxide, bash-to-fish handoff, and NixOS `/share/fish` linking.
+- `features.git.enable`: Git with LFS, rebase-on-pull, `main` default branch, Conventional Commits template, GitHub CLI (`gh`), and Git shell aliases (`gst`, `gl`, `gp`, etc.). No user identity or credentials are included.
 - `features.cli-utils.enable`: common CLI utilities (`bat`, `yazi`, `ripgrep`, `fd`, `jq`, `sops`, `tokei`, `osc`, `ffmpeg`, `imagemagick`, `rsync`, etc.) and shell aliases.
 - `features.direnv.enable`: `direnv` and `nix-direnv`.
 - `features.xdg.enable`: XDG user directories (`features.xdg.extraUserDirs`) and cache/history path relocation.

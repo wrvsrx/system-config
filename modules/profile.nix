@@ -14,6 +14,7 @@
     ./direnv/default.nix
     ./fish/default.nix
     ./fonts/default.nix
+    ./git/default.nix
     ./haskell/default.nix
     ./helix/default.nix
     ./html-preview/default.nix

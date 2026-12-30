@@ -75,6 +75,7 @@ let
               cli-utils.enable = true;
               direnv.enable = true;
               fish.enable = true;
+              git.enable = true;
               helix.enable = true;
               html-preview.enable = true;
               lark-cli.enable = true;
@@ -237,6 +238,19 @@ let
       in
       h.programs.direnv.enable
       && h.programs.fish.enable
+      && h.programs.git.enable
+      && h.programs.git.lfs.enable
+      && h.programs.git.settings.pull.rebase
+      && h.programs.git.settings.core.quotepath == false
+      && h.programs.git.settings.init.defaultBranch == "main"
+      && builtins.pathExists h.programs.git.settings.commit.template
+      && builtins.elem "**/.claude/settings.local.json" h.programs.git.ignores
+      && h.programs.gh.enable
+      && h.home.shellAliases.gst == "git status"
+      && h.home.shellAliases.gck == "git checkout"
+      && !homes.empty.programs.git.enable
+      && !homes.empty.programs.gh.enable
+      && !(homes.empty.home.shellAliases ? gst)
       && h.programs.zoxide.enable
       && h.xdg.userDirs.extraConfig.SYNC == "/home/test/Syncthing"
       && h.home.sessionVariables.http_proxy == "http://127.0.0.1:7895"
