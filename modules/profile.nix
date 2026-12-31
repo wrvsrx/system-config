@@ -1,5 +1,6 @@
 {
   stylixHomeModule,
+  nixIndexHomeModule,
   defaultBase16Scheme,
 }:
 { lib, ... }:
@@ -25,6 +26,7 @@
     ./lua/default.nix
     ./neovim/default.nix
     ./nix/default.nix
+    (import ./nix-index/default.nix { inherit nixIndexHomeModule; })
     ./nvidia/default.nix
     ./pcsc/default.nix
     ./plumb/default.nix

@@ -15,6 +15,10 @@
       inputs.flake-parts.follows = "flake-parts";
       inputs.systems.follows = "nur-wrvsrx/flake-utils/systems";
     };
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     tinted-schemes.follows = "stylix/tinted-schemes";
   };
 
@@ -24,6 +28,7 @@
       defaultBase16Scheme = "${inputs.tinted-schemes}/base16/catppuccin-mocha.yaml";
       flakeModule = import ./modules/default.nix {
         stylixHomeModule = inputs.stylix.homeModules.stylix;
+        nixIndexHomeModule = inputs.nix-index-database.homeModules.nix-index;
         inherit defaultBase16Scheme;
       };
     in

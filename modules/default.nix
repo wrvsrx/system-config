@@ -1,5 +1,6 @@
 {
   stylixHomeModule,
+  nixIndexHomeModule,
   defaultBase16Scheme,
 }:
 { lib, ... }:
@@ -13,7 +14,9 @@
       lib.types.submoduleWith {
         class = "system-config-profile";
         modules = [
-          (import ./profile.nix { inherit stylixHomeModule defaultBase16Scheme; })
+          (import ./profile.nix {
+            inherit stylixHomeModule nixIndexHomeModule defaultBase16Scheme;
+          })
         ];
         shorthandOnlyDefinesConfig = false;
       }

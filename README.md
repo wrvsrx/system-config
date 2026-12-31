@@ -69,8 +69,9 @@ The imported file can set `features.rust.enable = lib.mkDefault true`. Reuse pro
 - `features.git.enable`: Git with LFS, rebase-on-pull, `main` default branch, Conventional Commits template, GitHub CLI (`gh`), and Git shell aliases (`gst`, `gl`, `gp`, etc.). No user identity or credentials are included.
 - `features.cli-utils.enable`: common CLI utilities (`bat`, `yazi`, `ripgrep`, `fd`, `jq`, `sops`, `tokei`, `osc`, `ffmpeg`, `imagemagick`, `rsync`, etc.) and shell aliases.
 - `features.direnv.enable`: `direnv` and `nix-direnv`.
+- `features.nix-index.enable`: `nix-index` with prebuilt `nix-index-database` for `nix-locate`.
 - `features.xdg.enable`: XDG user directories (`features.xdg.extraUserDirs`) and cache/history path relocation.
-- `features.agent-rules.enable`: shared global agent rules (`AGENTS.md` / `CLAUDE.md`) for Codex, Claude, dsh, and Antigravity. Includes Git worktree workflow rules and `.worktrees/` global Git ignore by default (`features.agent-rules.gitWorktrees.enable`), and accepts mergeable `features.agent-rules.extraRules` Markdown sections.
+- `features.agent-rules.enable`: shared global agent rules (`AGENTS.md` / `CLAUDE.md`) for Codex, Claude, dsh, and Antigravity. Includes Git worktree workflow rules with `.worktrees/` global Git ignore (`features.agent-rules.gitWorktrees.enable`) and Nix v3 CLI / `nix-locate` / `/nix/store` hygiene rules (`features.agent-rules.nix.enable`) by default, and accepts mergeable `features.agent-rules.extraRules` Markdown sections.
 - `features.antigravity.enable`: Antigravity CLI (`agy`) and optional `remoteControl.enable` systemd user daemon.
 - `features.html-preview.enable`: shared loopback `html-live-preview` server CLI (SSE live reload, HTTP Range streaming, multi-preview dashboard on `127.0.0.1`, configurable `port`, `idleTimeout`, and optional `service.enable` systemd user daemon) and the `html-live-preview` agent skill for Codex, Claude, dsh, and Antigravity.
 - `features.lark-cli.enable`: `lark-cli` and its matching `lark-doc` agent skill for Codex, Claude, dsh, and Antigravity.

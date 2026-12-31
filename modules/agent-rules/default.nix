@@ -10,6 +10,11 @@ in
       default = true;
       description = "Include global Git worktree workflow rules and add `.worktrees/` to global Git ignores.";
     };
+    nix.enable = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = "Include global Nix v3 CLI, nix-locate, and /nix/store hygiene rules.";
+    };
     extraRules = lib.mkOption {
       type = lib.types.lines;
       default = "";
@@ -20,6 +25,7 @@ in
   config = lib.mkIf cfg.enable {
     outputs.homeManager = import ./home.nix {
       gitWorktrees = cfg.gitWorktrees.enable;
+      nix = cfg.nix.enable;
       inherit (cfg) extraRules;
     };
   };

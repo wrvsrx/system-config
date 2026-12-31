@@ -51,6 +51,7 @@ let
             agentRulesNoWorktrees.features.agent-rules = {
               enable = true;
               gitWorktrees.enable = false;
+              nix.enable = false;
             };
             htmlPreviewService.features.html-preview = {
               enable = true;
@@ -79,6 +80,7 @@ let
               helix.enable = true;
               html-preview.enable = true;
               lark-cli.enable = true;
+              nix-index.enable = true;
               pcsc.enable = true;
               proxy.enable = true;
               theme.enable = true;
@@ -256,6 +258,8 @@ let
       && h.home.sessionVariables.http_proxy == "http://127.0.0.1:7895"
       && builtins.elem pkgs.antigravity-cli h.home.packages
       && builtins.elem pkgs.openusd h.home.packages
+      && h.programs.nix-index.enable
+      && !homes.empty.programs.nix-index.enable
       && builtins.all (agentHome: h.home.file ? "${agentHome}/skills/lark-doc") agentHomes;
     htmlPreviewWiresCliSkillAndService =
       let
@@ -299,6 +303,8 @@ let
         h.home.file ? ${target}
         && lib.hasInfix "# Global Agent Rules" h.home.file.${target}.text
         && lib.hasInfix "## Git Worktrees" h.home.file.${target}.text
+        && lib.hasInfix "## Nix" h.home.file.${target}.text
+        && lib.hasInfix "nix-locate" h.home.file.${target}.text
         && lib.hasInfix "## Custom Section" h.home.file.${target}.text
       ) ruleTargets
       && builtins.elem ".worktrees/" h.programs.git.ignores
@@ -307,6 +313,7 @@ let
         noWt.home.file ? ${target}
         && lib.hasInfix "# Global Agent Rules" noWt.home.file.${target}.text
         && !lib.hasInfix "## Git Worktrees" noWt.home.file.${target}.text
+        && !lib.hasInfix "## Nix" noWt.home.file.${target}.text
       ) ruleTargets
       && !builtins.elem ".worktrees/" noWt.programs.git.ignores
       && builtins.all (target: !(homes.empty.home.file ? ${target})) ruleTargets;

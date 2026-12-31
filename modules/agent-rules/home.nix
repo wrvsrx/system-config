@@ -1,5 +1,6 @@
 {
   gitWorktrees,
+  nix,
   extraRules,
 }:
 { lib, ... }:
@@ -19,6 +20,7 @@ let
     (lib.strings.trim (builtins.readFile ./header.md))
   ]
   ++ lib.optional gitWorktrees (lib.strings.trim (builtins.readFile ./worktrees.md))
+  ++ lib.optional nix (lib.strings.trim (builtins.readFile ./nix.md))
   ++ lib.optional (trimmedExtra != "") trimmedExtra;
   rulesText = lib.concatStringsSep "\n\n" sections + "\n";
 in
