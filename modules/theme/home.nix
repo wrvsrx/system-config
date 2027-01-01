@@ -17,7 +17,9 @@
 
       targets = {
         bat.enable = lib.mkDefault cliTargets.bat;
-        fish.enable = lib.mkDefault cliTargets.fish;
+        # Keep stylix.targets.fish disabled: base16-fish sets low-contrast
+        # base04 parameter colors via universal variables and emits OSC palette
+        # overrides that conflict with terminal themes and Fish 4.3+ globals.
         fzf.enable = lib.mkDefault cliTargets.fzf;
         helix.enable = lib.mkDefault cliTargets.helix;
         yazi.enable = lib.mkDefault cliTargets.yazi;

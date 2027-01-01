@@ -56,7 +56,7 @@ The imported file can set `features.rust.enable = lib.mkDefault true`. Reuse pro
 ## Features and their integration
 
 ### Theme
-- `features.theme.enable`: Catppuccin Mocha base16 theme via Stylix (`autoEnable = false`, dark polarity). Automatically themes enabled CLI tools (`bat`, `fish`, `fzf`, `helix`, `yazi`) without pulling desktop packages, icons, or fonts — suitable for headless servers and SSH environments.
+- `features.theme.enable`: Catppuccin Mocha base16 theme via Stylix (`autoEnable = false`, dark polarity). Automatically themes enabled CLI tools (`bat`, `fzf`, `helix`, `yazi`) without pulling desktop packages, icons, or fonts — suitable for headless servers and SSH environments. Fish is intentionally left on its default ANSI theme so it inherits the terminal's Catppuccin Mocha palette cleanly.
 - `features.theme.desktop.enable`: extends `features.theme` with desktop fonts (Noto CJK, Cascadia Code, Noto Emoji), Breeze icons/cursor, and GUI targets (`gtk`, `qt`, `gnome`, `kde`, `kitty`, `waybar`, `fcitx5`).
 - The flake also exports `theme = { base16Scheme, paletteLicense, base16 }` so downstream consumers (such as Windows Terminal DSC) can share the same base16 palette.
 

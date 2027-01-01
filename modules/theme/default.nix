@@ -36,7 +36,6 @@ in
       cliTargets = {
         bat = config.features.cli-utils.enable;
         yazi = config.features.cli-utils.enable;
-        fish = config.features.fish.enable;
         fzf = config.features.fish.enable;
         helix = config.features.helix.enable;
       };

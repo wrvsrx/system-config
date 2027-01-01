@@ -207,7 +207,8 @@ let
       && !h.stylix.autoEnable
       && h.stylix.polarity == "dark"
       && h.stylix.targets.bat.enable
-      && h.stylix.targets.fish.enable
+      && !h.stylix.targets.fish.enable
+      && !lib.hasInfix "base16-" h.programs.fish.interactiveShellInit
       && h.stylix.targets.fzf.enable
       && h.stylix.targets.helix.enable
       && h.stylix.targets.yazi.enable
