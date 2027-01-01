@@ -15,7 +15,6 @@
       [
         ".codex"
         ".claude"
-        ".dsh"
         ".gemini/config"
       ]
   );

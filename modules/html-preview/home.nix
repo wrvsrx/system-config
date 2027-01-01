@@ -18,7 +18,6 @@ let
   agentHomes = [
     ".codex"
     ".claude"
-    ".dsh"
     ".gemini/config"
   ];
 in

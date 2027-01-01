@@ -12,7 +12,6 @@ let
   agentHomes = [
     ".codex"
     ".claude"
-    ".dsh"
     ".gemini/config"
   ];
   skillFile = agentHome: name: {

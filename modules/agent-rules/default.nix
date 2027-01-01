@@ -4,7 +4,7 @@ let
 in
 {
   options.features.agent-rules = {
-    enable = lib.mkEnableOption "shared global agent rules across Codex, Claude Code, DSH, and Antigravity";
+    enable = lib.mkEnableOption "shared global agent rules across Codex, Claude Code, and Antigravity";
     gitWorktrees.enable = lib.mkOption {
       type = lib.types.bool;
       default = true;

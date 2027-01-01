@@ -5,13 +5,12 @@
 }:
 { lib, ... }:
 let
-  # Share global agent rules across Codex, Claude Code, DSH, and Antigravity.
+  # Share global agent rules across Codex, Claude Code, and Antigravity.
   # Hermes reads global identity from mutable ~/.hermes/SOUL.md rather than a
   # separate global AGENTS.md, so leave it unmanaged here.
   ruleTargets = [
     ".codex/AGENTS.md"
     ".claude/CLAUDE.md"
-    ".dsh/AGENTS.md"
     ".gemini/config/AGENTS.md"
   ];
 

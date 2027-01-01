@@ -71,13 +71,13 @@ The imported file can set `features.rust.enable = lib.mkDefault true`. Reuse pro
 - `features.direnv.enable`: `direnv` and `nix-direnv`.
 - `features.nix-index.enable`: `nix-index` with prebuilt `nix-index-database` for `nix-locate`.
 - `features.xdg.enable`: XDG user directories (`features.xdg.extraUserDirs`) and cache/history path relocation.
-- `features.agent-rules.enable`: shared global agent rules (`AGENTS.md` / `CLAUDE.md`) for Codex, Claude, dsh, and Antigravity. Includes Git worktree workflow rules with `.worktrees/` global Git ignore (`features.agent-rules.gitWorktrees.enable`) and Nix v3 CLI / `nix-locate` / `/nix/store` hygiene rules (`features.agent-rules.nix.enable`) by default, and accepts mergeable `features.agent-rules.extraRules` Markdown sections.
+- `features.agent-rules.enable`: shared global agent rules (`AGENTS.md` / `CLAUDE.md`) for Codex, Claude, and Antigravity. Includes Git worktree workflow rules with `.worktrees/` global Git ignore (`features.agent-rules.gitWorktrees.enable`) and Nix v3 CLI / `nix-locate` / `/nix/store` hygiene rules (`features.agent-rules.nix.enable`) by default, and accepts mergeable `features.agent-rules.extraRules` Markdown sections.
 - `features.antigravity.enable`: Antigravity CLI (`agy`) and optional `remoteControl.enable` systemd user daemon.
-- `features.html-preview.enable`: shared loopback `html-live-preview` server CLI (SSE live reload, HTTP Range streaming, multi-preview dashboard on `127.0.0.1`, configurable `port`, `idleTimeout`, and optional `service.enable` systemd user daemon) and the `html-live-preview` agent skill for Codex, Claude, dsh, and Antigravity.
-- `features.lark-cli.enable`: `lark-cli` and its matching `lark-doc` agent skill for Codex, Claude, dsh, and Antigravity.
+- `features.html-preview.enable`: shared loopback `html-live-preview` server CLI (SSE live reload, HTTP Range streaming, multi-preview dashboard on `127.0.0.1`, configurable `port`, `idleTimeout`, and optional `service.enable` systemd user daemon) and the `html-live-preview` agent skill for Codex, Claude, and Antigravity.
+- `features.lark-cli.enable`: `lark-cli` and its matching `lark-doc` agent skill for Codex, Claude, and Antigravity.
 
 ### Languages and Toolchains
-- `features.rust.enable`: Cargo, rustc, rust-analyzer, sccache, cache environment variables, and the rust-worktree-sccache skill for Codex, Claude, dsh, and Antigravity.
+- `features.rust.enable`: Cargo, rustc, rust-analyzer, sccache, cache environment variables, and the rust-worktree-sccache skill for Codex, Claude, and Antigravity.
 - `features.cpp.enable`: LLVM clang and clang-tools, gdb, clangd, and Meson formatting through efm.
 - `features.haskell.enable`: GHC with common libraries, haskell-language-server using fourmolu, and an XDG-relocated cabal config.
 - `features.json.enable`: vscode-json-languageserver.
@@ -85,7 +85,7 @@ The imported file can set `features.rust.enable = lib.mkDefault true`. Reuse pro
 - `features.lean.enable`: Lean 4 toolchain.
 - `features.lua.enable`: lua-language-server.
 - `features.nix.enable`: nil with nixfmt formatting.
-- `features.plumb.enable`: the plumb CLI, the plumb-markup skill for Codex, Claude, dsh, and Antigravity, and plumb.nvim with Snacks pickers when Neovim is selected.
+- `features.plumb.enable`: the plumb CLI, the plumb-markup skill for Codex, Claude, and Antigravity, and plumb.nvim with Snacks pickers when Neovim is selected.
 - `features.python.enable`: Python with common libraries, basedpyright, ruff (formatting only), and an XDG-relocated history startup file.
 - `features.usd.enable`: OpenUSD tools.
 - `features.blender.enable`: Blender (selects `pkgsCuda.blender` when `features.nvidia.enable` is true).

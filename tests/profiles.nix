@@ -139,13 +139,11 @@ let
   agentHomes = [
     ".codex"
     ".claude"
-    ".dsh"
     ".gemini/config"
   ];
   ruleTargets = [
     ".codex/AGENTS.md"
     ".claude/CLAUDE.md"
-    ".dsh/AGENTS.md"
     ".gemini/config/AGENTS.md"
   ];
   tests = {
